@@ -106,7 +106,7 @@
                   <span><i class="fas fa-envelope"></i></span> <span>{{ $value }}</span>
                 </a></li>
               {{ else if (eq $key "phone") }}
-                <li><a href={{ printf "tel:%s" $value | safeURL }} target="_blank" rel="noopener">
+                <li><a href={{ printf "tel:%s" (replace $value " " "") | safeURL }} target="_blank" rel="noopener">
                   <span><i class="fas fa-phone-alt"></i></span> <span>{{ $value }}</span>
                 </a></li>
               {{ else if (eq $key "linkedin") }}
