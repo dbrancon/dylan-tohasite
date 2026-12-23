@@ -15,7 +15,6 @@ experiences:
     url: "https://proton.me/"
     location: Taipei, Taiwan (previously Paris, France)
     logo: /images/sections/experiences/proton-light.svg
-    darkLogo: /images/sections/experiences/proton-dark.svg
     overview: Proton is a Swiss privacy-tech company building end-to-end encrypted services (Proton Mail, VPN, Drive, Pass, Calendar), with a mission to make privacy the default online.
   positions:
   - designation: Senior Data Analyst
@@ -23,7 +22,7 @@ experiences:
     responsibilities:
     - Solve cross-product business issues across the Proton portfolio
     - Direct the analytical frameworks used to measure and steer the business
-    - Lead the integration of AI ways of working into the data team, partnering with the Proton Lumo team on features, development and API integration
+    - Lead the integration of AI ways of working into the data team
 
 - company:
     name: Original Games

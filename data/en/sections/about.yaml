@@ -108,8 +108,8 @@ badges:
   color: green
 
 - type: soft-skill-indicator
-  name: AI
-  percentage: 70
+  name: AI for Analytics
+  percentage: 80
   color: "#6d4aff"
 
 # you can also provide color code instead of the color name
