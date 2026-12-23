@@ -88,7 +88,7 @@ degrees:
     courses:
       - name: Molecular Biology
       - name: Advanced Statistics
-      - name: Introduction to Marchine Learning
+      - name: Introduction to Machine Learning
 #    # Can optionally show a different logo for dark theme
 #    # darkLogo: /images/sections/education/science_college.png
 #  grade: #(optional)

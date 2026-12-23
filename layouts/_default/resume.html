@@ -95,7 +95,7 @@ h1 { font-size: 19pt; font-weight: 700; text-align: center; color: #3d3f52; marg
           <li>E-mail : <a href="mailto:{{ $d.author.contactInfo.email }}">{{ $d.author.contactInfo.email }}</a></li>
           <li>Mobile : {{ $d.author.contactInfo.phone }}</li>
           {{- range where $about.socialLinks "name" "LinkedIn" }}
-          <li>LinkedIn : <a href="{{ .url }}">{{ .url | replaceRE "^https?://(www\\.)?" "" | replaceRE "/$" "" }}</a></li>
+          <li>LinkedIn : <a href="{{ .url }}">{{ $d.author.name }}</a></li>
           {{- end }}
           <li>Website : <a href="{{ $r.website }}">{{ $r.website | replaceRE "^https?://" "" | replaceRE "[/?].*$" "" }}</a></li>
         </ul>
