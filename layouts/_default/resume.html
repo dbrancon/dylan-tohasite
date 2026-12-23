@@ -1,0 +1,140 @@
+{{- /* One-page A4 resume built from the site's data files. scripts/resume-pdf.ps1 prints it to static/files/dylan_resume.pdf. */ -}}
+{{- $d := index site.Data site.Language.Lang -}}
+{{- $r := $d.resume -}}
+{{- $about := $d.sections.about -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ $d.author.name }} - Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: #3a3b4c; background: #d9d9de; font-size: 8.6pt; line-height: 1.38; }
+a { color: inherit; }
+.page { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; display: grid; grid-template-columns: 39% 61%; overflow: hidden; }
+@media print { body { background: #fff; } }
+
+.side { display: flex; flex-direction: column; padding-top: 9mm; }
+.photo { width: 46mm; height: 46mm; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; }
+h1 { font-size: 19pt; font-weight: 700; text-align: center; color: #3d3f52; margin-top: 4mm; }
+.headline { text-align: center; text-transform: uppercase; letter-spacing: .32em; font-size: 7.2pt; line-height: 1.7; margin-top: 1.5mm; }
+.panel { flex: 1; background: #14142b; color: #fff; margin: 6mm 0 0 6mm; padding: 6mm 6mm 5mm; }
+.panel section + section { margin-top: 4.5mm; }
+.panel h2 { font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1.8mm; }
+.panel ul { list-style: none; }
+.bar { display: grid; grid-template-columns: 1fr 22mm; align-items: center; gap: 2mm; margin-bottom: 1.2mm; }
+.track { height: 1.8mm; background: rgba(255,255,255,.18); border-radius: 1mm; }
+.track div { height: 100%; background: #8a77ff; border-radius: 1mm; }
+.logos { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 2mm; }
+.logos img { height: 5mm; width: auto; background: #fff; border-radius: 1mm; padding: .5mm; }
+.contact li { word-break: break-all; }
+
+.main { padding: 9mm 8mm 6mm 7mm; }
+.main h2 { background: #14142b; color: #fff; font-size: 10.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 1.8mm 4mm; margin-bottom: 3.5mm; }
+.main section + section { margin-top: 4mm; }
+.job { position: relative; margin-bottom: 3.2mm; }
+.job h3 { font-size: 10.5pt; font-weight: 700; color: #3d3f52; padding-right: 30mm; }
+.meta { font-weight: 500; letter-spacing: .04em; margin: .4mm 0 .8mm; }
+.job .logo { position: absolute; right: 0; top: 0; max-height: 8mm; max-width: 28mm; }
+.job ul { padding-left: 4.5mm; }
+.degree { margin-bottom: 2.5mm; }
+.degree h3 { font-size: 10pt; font-weight: 700; color: #3d3f52; }
+.courses { color: #6b6c7d; font-size: 7.8pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    {{- with resources.Get $d.author.image }}
+    <img class="photo" src="{{ (.Fill "360x360 Center").RelPermalink }}" alt="{{ $d.author.name }}">
+    {{- end }}
+    <h1>{{ upper $d.author.name }}</h1>
+    <p class="headline">{{ $about.designation }}<br>{{ $r.experience }}</p>
+
+    <div class="panel">
+      <section>
+        <h2>Profile</h2>
+        <p>{{ $r.profile }}</p>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        {{- range where $about.badges "type" "soft-skill-indicator" }}
+        <div class="bar"><span>{{ .name }}</span><div class="track"><div style="{{ printf "width:%v%%" .percentage | safeCSS }}"></div></div></div>
+        {{- end }}
+      </section>
+
+      <section>
+        <h2>Tech. Stack</h2>
+        <ul>{{ range $r.techStack }}<li>{{ . }}</li>{{ end }}</ul>
+        <div class="logos">
+          {{- range $d.sections.skills.skills }}
+          {{- with resources.Get .logo }}
+          {{- $img := . }}{{ if ne .MediaType.SubType "svg" }}{{ $img = .Resize "x48 png" }}{{ end }}
+          <img src="{{ $img.RelPermalink }}" alt="">
+          {{- end }}
+          {{- end }}
+        </div>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul>{{ range $r.languages }}<li>{{ .name }} : {{ .level }}</li>{{ end }}</ul>
+      </section>
+
+      <section class="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li>E-mail : <a href="mailto:{{ $d.author.contactInfo.email }}">{{ $d.author.contactInfo.email }}</a></li>
+          <li>Mobile : {{ $d.author.contactInfo.phone }}</li>
+          {{- range where $about.socialLinks "name" "LinkedIn" }}
+          <li>LinkedIn : <a href="{{ .url }}">{{ .url | replaceRE "^https?://(www\\.)?" "" | replaceRE "/$" "" }}</a></li>
+          {{- end }}
+          <li>Website : <a href="{{ $r.website }}">{{ $r.website | replaceRE "^https?://" "" | replaceRE "[/?].*$" "" }}</a></li>
+        </ul>
+      </section>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section>
+      <h2>Work Experience</h2>
+      {{- range $d.sections.experiences.experiences }}
+      {{- $company := .company }}
+      {{- range $i, $p := .positions }}
+      <div class="job">
+        {{- if eq $i 0 }}{{ with resources.Get $company.logo }}
+        {{- $img := . }}{{ if ne .MediaType.SubType "svg" }}{{ $img = .Resize "x80 png" }}{{ end }}
+        <img class="logo" src="{{ $img.RelPermalink }}" alt="{{ $company.name }}">
+        {{- end }}{{ end }}
+        <h3>{{ $p.designation }}</h3>
+        <p class="meta">{{ $company.name }} - {{ $p.start }} - {{ $p.end | default "Today" }}</p>
+        <ul>{{ range $p.resumeHighlights }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      {{- end }}
+      {{- end }}
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {{- range $d.sections.education.degrees }}
+      <div class="degree">
+        <h3>{{ .institution.name }}</h3>
+        <p class="meta">{{ .name }} | {{ .timeframe }}</p>
+        {{- with .takenCourses }}
+        <p class="courses">{{ range $i, $c := .courses }}{{ if $i }} · {{ end }}{{ $c.name }}{{ end }}</p>
+        {{- end }}
+      </div>
+      {{- end }}
+    </section>
+  </main>
+</div>
+</body>
+</html>

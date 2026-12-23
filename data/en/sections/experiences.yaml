@@ -19,6 +19,11 @@ experiences:
   positions:
   - designation: Senior Data Analyst
     start: Nov 2025
+    # resumeHighlights: shown on the PDF resume only, keep them short so it holds on one page
+    resumeHighlights:
+    - Solve cross-product business issues across the Proton portfolio
+    - Direct the analytical frameworks used to measure and steer the business
+    - Lead the integration of AI ways of working into the data team
     responsibilities:
     - Solve cross-product business issues across the Proton portfolio
     - Direct the analytical frameworks used to measure and steer the business
@@ -37,6 +42,10 @@ experiences:
   - designation: Senior Data Analyst
     start: Feb 2025
     end: Oct 2025
+    resumeHighlights:
+    - Supported Marketing and User Acquisition teams by delivering performance insights and strategic guidance
+    - Analyzed player behavior and designed A/B tests to improve gameplay, retention, and monetization
+    - Developed predictive models for profit forecasting and created advanced Tableau visualizations for C-level stakeholders
     responsibilities:
     - Analyze player behavior and design A/B tests to improve gameplay, retention, and monetization, turning data into actionable insights to enhance the overall player experience
     - Support the Marketing and User Acquisition teams by delivering performance insights, optimizing campaigns, and helping guide strategic decisions.
@@ -59,6 +68,9 @@ experiences:
   - designation: Data Analyst BI
     start: July 2023
     end: Jan 2025
+    resumeHighlights:
+    - Led analytics on sustainability and BI projects, designing scalable data pipelines using modern data stack (Snowflake, dbt, Git) to ensure reliable reporting infrastructure
+    - Transformed operational data into actionable insights supporting ESG initiatives
     responsibilities:
     - Led analytics on BI projects, building data pipelines for sustainability, procurement, HR, and finance teams.
     - Worked within a modern data stack (Snowflake, dbt, Git) to ensure reliable and scalable reporting.
@@ -80,6 +92,9 @@ experiences:
   - designation: Data Analyst
     start: July 2021
     end: June 2023
+    resumeHighlights:
+    - Led analytical framework for A/B testing, user acquisition performance, and game KPIs across Gameloft portfolio
+    - Produced comprehensive insights, visualizations, and dashboards for marketing and game teams
     responsibilities:
     - Produce insights, viz and dashboards to marketing and game teams, across Gameloft portfolio
     - Develop our analytical framework for A/BTest design, UA Performance and Game performance KPIs
@@ -103,6 +118,9 @@ experiences:
   - designation: Data Consultant
     start: September 2017
     end: June 2021
+    resumeHighlights:
+    - Progressed from Junior Analytics Consultant to Expert, conducting quantitative analysis and producing actionable insights using Nielsen data across diverse client portfolios
+    - Specialized in coaching clients and internal consultants on analytical tools, KPIs, and methodologies
     responsibilities:
     - Data mining so to provide insights and answer clients briefs with clear recommendations
     - Build dashboard and visualization

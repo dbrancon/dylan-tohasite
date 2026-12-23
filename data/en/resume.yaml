@@ -1,0 +1,28 @@
+# Content shown only on the PDF resume (/resume/, printed by scripts/resume-pdf.ps1).
+# Everything else on the resume comes from the site's own data: author.yaml, sections/about.yaml
+# (title, soft skills, LinkedIn), sections/experiences.yaml (jobs, logos, resumeHighlights per
+# position), sections/education.yaml and sections/skills.yaml (tech logos).
+
+experience: 9 years of experience
+
+profile: >-
+  I believe in changing things for the better through data and knowledge. Originally a data
+  consultant at Nielsen, I became proficient in multiple ETL/Dataviz tools to serve as a data
+  analyst on a wide range of topics.
+
+techStack:
+- "SQL : 5 years exp."
+- "Tableau : 3 years exp. and certified"
+- "Looker : 2 years exp."
+- "dbt : 2 years exp. and certified"
+- "Others : git, Python, Airflow"
+
+languages:
+- name: English
+  level: Fluent
+- name: French
+  level: Native Language
+- name: Mandarin Chinese
+  level: HSK3
+
+website: https://dylanbrancon.com/?ref=resume
