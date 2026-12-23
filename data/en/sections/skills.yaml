@@ -65,6 +65,11 @@ skills:
   logo: /images/sections/skills/python.webp
   summary: "Comfortable building notebooks for analysis and sharing reproducible results, using key libraries such as pandas, numpy, matplotlib, seaborn, scikit-learn."
   categories: ["language"]
+- name: AI
+  logo: /images/sections/skills/ai.svg
+  summary: "Using LLMs for analytics (data exploration, insights, automated reporting), connecting them to data sources through MCP, and writing reusable prompts and agent skills. Working closely with the Proton Lumo team on features, development and API integration."
+  categories: ["others"]
+  url: "https://lumo.proton.me/"
 - name: Git
   logo: /images/sections/skills/git.png
   summary: "Experienced with git-based development. Experience using Git in conjunction with dbt, Looker, and CI/CD pipelines."
